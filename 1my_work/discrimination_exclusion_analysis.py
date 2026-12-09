@@ -77,10 +77,24 @@ def analyze_categorical_variable(df, column, title):
     # -------------------------------
     # 2. Pie chart
     # -------------------------------
+
     plt.figure(figsize=(7, 7))
+
+    # Consistent colors for responses
+    response_colors = {
+        "Yes": "orange",
+        "No": "blue"
+    }
+
+    pie_colors = [
+        response_colors.get(response, "gray")
+        for response in table.index
+    ]
 
     plt.pie(
         table["Frequency"],
+        labels=None,
+        colors=pie_colors,
         autopct="%1.1f%%",
         startangle=90
     )
@@ -94,10 +108,15 @@ def analyze_categorical_variable(df, column, title):
 
     plt.title(title)
     plt.tight_layout()
-    plt.savefig(f"images/{column}.png", dpi=300, bbox_inches="tight")
+
+    plt.savefig(
+        f"images/{column}.png",
+        dpi=300,
+        bbox_inches="tight"
+    )
+
     plt.show()
     plt.close()
-
     return table
 
 
